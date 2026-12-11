@@ -1,0 +1,529 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>5 años · Surem Quimey · Misión Dino Rescate</title>
+  <meta name="description" content="Estás invitado a la gran Dino Aventura del cumpleaños #5 de Surem Quimey. Sábado 16 de Enero de 2027, 12:00 hrs en Rancho El Tranchete, Jojutla, Morelos." />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="🦖 Cumpleaños #5 de Surem Quimey · Misión Dino Rescate" />
+  <meta property="og:description" content="Sábado 16 de Enero de 2027 · 12:00 hrs · Rancho El Tranchete, Jojutla, Morelos. ¡Confirma tu asistencia!" />
+  <meta property="og:url" content="https://jahzeel-dev.github.io/invitacion-surem/" />
+  <meta property="og:image" content="https://jahzeel-dev.github.io/invitacion-surem/img/foto-surem-portada.jpg" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@500;700;800;900&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- PORTADA DE ENTRADA (PERMITE QUE LA MÚSICA ARRANQUE AL 100% EN CELULARES Y COMPUTADORA) -->
+  <div id="portada-entrada" class="portada-entrada" role="dialog" aria-modal="true" aria-label="Abrir invitación de Surem Quimey">
+    <div class="portada-tarjeta">
+      <div class="portada-foto">
+        <img
+          src="img/foto-surem-portada.jpg?v=1"
+          alt="Surem Quimey en su traje de PAW Patrol Dino junto a Tomatito"
+        />
+      </div>
+
+      <h2 class="portada-nombre">Surem Quimey</h2>
+      <p class="portada-edad">5 años · 16 de Enero</p>
+
+      <button type="button" id="btn-abrir-invitacion" class="btn-abrir-invitacion">
+        Abrir invitación ♪
+      </button>
+    </div>
+  </div>
+
+  <div class="pagina">
+
+    <!-- CHISPAS Y CONFETI VOLCÁNICO AMBIENTAL (DETRÁS DE TEXTOS Y BOTONES) -->
+    <canvas id="volcanic-sparks-canvas" class="volcanic-sparks-canvas" aria-hidden="true"></canvas>
+
+    <!-- BOTÓN FLOTANTE DE MÚSICA -->
+    <button type="button" id="btn-musica-float" class="btn-musica-float" aria-label="Reproducir o pausar música" title="Música Dino Aventura">
+      <span class="icono-nota" aria-hidden="true">♪</span>
+      <span class="texto-musica">Música</span>
+    </button>
+
+    <!-- ENCABEZADO HERO DINO PELÍCULA -->
+    <header class="hero">
+      <div class="hero-cinta-superior">★ MISIÓN DINO RESCATE ★</div>
+      <div class="hero-banner">
+        <div class="hero-scene-wrap">
+          <img
+            src="img/hero-dino-volcan.webp?v=1"
+            alt="Skye, Marshall, Tomatito, Chase, Rubble, Rocky, Zuma y Rex frente al volcán con lava en la Isla Dino"
+            class="hero-bg-img"
+            id="hero-bg-img"
+          />
+          <!-- Si generas un video animado con IA (Veo/Runway/Kling), guárdalo como img/hero-dino-island.mp4 y se reproducirá automáticamente -->
+          <video
+            id="hero-video"
+            class="hero-video"
+            autoplay
+            muted
+            loop
+            playsinline
+            poster="img/hero-dino-island.jpg?v=5"
+          >
+            <source src="img/hero-dino-island.mp4" type="video/mp4" />
+          </video>
+          <canvas id="hero-fx-canvas" class="hero-fx-canvas" aria-hidden="true"></canvas>
+        </div>
+        <div class="hero-fade-bottom"></div>
+      </div>
+
+      <!-- ESCUDO PAW PATROL CON FOTO DEL FESTEJADO -->
+      <!-- Para poner la foto real de Surem, guarda su imagen como img/foto-surem.jpg -->
+      <div class="escudo-hero-wrap">
+        <div class="escudo-paw">
+          <div class="escudo-paw-inner">
+            <img
+              src="img/foto-surem.jpg?v=1"
+              onerror="this.onerror=null; this.src='img/dino-buddy-palms.webp?v=1';"
+              alt="Surem Quimey en su aventura PAW Patrol Dino"
+              class="foto-escudo"
+            />
+          </div>
+        </div>
+        <div class="hueso-edad" aria-label="5 años">
+          <span class="edad-numero">5</span>
+          <span class="edad-texto">años</span>
+        </div>
+      </div>
+
+      <div class="hero-texto">
+        <h1 class="nombre" aria-label="Surem Quimey">
+          <span class="palabra" aria-hidden="true">
+            <span class="letra" style="--i:0">S</span><span class="letra" style="--i:1">u</span><span class="letra" style="--i:2">r</span><span class="letra" style="--i:3">e</span><span class="letra" style="--i:4">m</span>
+          </span>
+          <span class="palabra" aria-hidden="true">
+            <span class="letra" style="--i:5">Q</span><span class="letra" style="--i:6">u</span><span class="letra" style="--i:7">i</span><span class="letra" style="--i:8">m</span><span class="letra" style="--i:9">e</span><span class="letra" style="--i:10">y</span>
+          </span>
+        </h1>
+        <p class="mensaje">
+          <span class="mensaje-bloque">¡Prepárate para una gran dino-aventura!</span>
+          <span class="mensaje-bloque">Hoy celebramos mis <strong>5 años</strong> junto a la Patrulla y los dinosaurios.</span>
+          <span class="mensaje-bloque">¡Ven listo para jugar, rugir y festejar en grande!</span>
+        </p>
+
+        <div id="indicador-scroll" class="indicador-scroll" aria-hidden="true">
+          <span>Desliza hacia abajo</span>
+          <svg class="flecha-scroll" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M6 9l6 6 6-6"></path>
+          </svg>
+        </div>
+      </div>
+
+      <div class="barra-fecha">
+        <div class="barra-fecha-card">
+          <span class="fecha-etiqueta-top">★ FECHA Y HORA DEL EVENTO ★</span>
+          <strong class="fecha-principal">Sábado 16 de Enero</strong>
+          <div class="fecha-meta-row">
+            <span class="fecha-anio">2027</span>
+            <span class="fecha-sep" aria-hidden="true">·</span>
+            <span class="fecha-hora-pill">12:00 hrs</span>
+          </div>
+          <button type="button" id="btn-musica" class="btn-musica">♪ Música</button>
+        </div>
+      </div>
+    </header>
+
+    <!-- CUENTA REGRESIVA -->
+    <section class="banner-contador" aria-label="Cuenta regresiva">
+      <div class="banner-contador-overlay">
+        <h2 class="titulo-contador" data-anim="fade-up">¡Ya solo faltan!</h2>
+        <div class="contador" id="contador">
+          <div class="caja-tiempo" data-anim="pop-in" data-delay="0">
+            <div class="circulo-tiempo"><span id="dias">00</span></div>
+            <small>Días</small>
+          </div>
+          <div class="caja-tiempo" data-anim="pop-in" data-delay="60">
+            <div class="circulo-tiempo"><span id="horas">00</span></div>
+            <small>Horas</small>
+          </div>
+          <div class="caja-tiempo" data-anim="pop-in" data-delay="120">
+            <div class="circulo-tiempo"><span id="minutos">00</span></div>
+            <small>Minutos</small>
+          </div>
+          <div class="caja-tiempo" data-anim="pop-in" data-delay="180">
+            <div class="circulo-tiempo circulo-segundos"><span id="segundos">00</span></div>
+            <small>Segundos</small>
+          </div>
+        </div>
+        <p class="sub-contador" id="mensaje-contador" data-anim="fade-up" data-delay="140">¡La misión jurásica está por comenzar!</p>
+      </div>
+    </section>
+
+    <!-- EVENTO -->
+    <section class="seccion seccion-evento">
+      <h2 class="titulo-seccion" data-anim="fade-up">Evento</h2>
+      <p class="sub-evento" data-anim="fade-up" data-delay="40">¡Aquí comienza la gran misión de cumpleaños!</p>
+
+      <div class="tarjeta-lugar" data-anim="fade-up" data-delay="60">
+        <div class="tarjeta-lugar-cinta">★ PUNTO DE REUNIÓN · MISIÓN DINO ★</div>
+
+        <div class="tarjeta-lugar-cuerpo">
+          <div class="medallon-evento" aria-hidden="true">
+            <svg viewBox="0 0 64 64" width="46" height="46" fill="none">
+              <!-- Mapa plegado de fondo -->
+              <path d="M10 47L23 41L41 46L54 40V54L41 59L23 54L10 59V47Z" fill="#fde047" stroke="#9a3412" stroke-width="2.2" stroke-linejoin="round"/>
+              <path d="M23 41V54M41 46V59" stroke="#d97706" stroke-width="2"/>
+              <!-- Pin de ubicación brillante con huellita -->
+              <path d="M32 6C22.6 6 15 13.4 15 22.8C15 34.4 28.4 45.8 31.1 48C31.6 48.4 32.4 48.4 32.9 48C35.6 45.8 49 34.4 49 22.8C49 13.4 41.4 6 32 6Z" fill="#ef4444" stroke="#7f1d1d" stroke-width="2.6"/>
+              <circle cx="32" cy="22.5" r="9.5" fill="#ffffff"/>
+              <!-- Huellita PAW azul dentro del pin -->
+              <ellipse cx="32" cy="25.2" rx="4.2" ry="3.3" fill="#1d4ed8"/>
+              <circle cx="27.2" cy="20.4" r="1.8" fill="#1d4ed8"/>
+              <circle cx="30.4" cy="18.2" r="1.9" fill="#1d4ed8"/>
+              <circle cx="33.8" cy="18.2" r="1.9" fill="#1d4ed8"/>
+              <circle cx="36.8" cy="20.4" r="1.8" fill="#1d4ed8"/>
+            </svg>
+          </div>
+
+          <p class="lugar-nombre">Rancho El Tranchete</p>
+          <p class="direccion">Jojutla, Morelos</p>
+
+          <div class="datos-evento-grid">
+            <div class="dato-evento-box dato-fecha">
+              <div class="dato-evento-icono" aria-hidden="true">
+                <svg viewBox="0 0 48 48" width="32" height="32" fill="none">
+                  <rect x="6" y="10" width="36" height="32" rx="7" fill="#ffffff" stroke="#1e40af" stroke-width="2.6"/>
+                  <path d="M6 17C6 13.1 9.1 10 13 10H35C38.9 10 42 13.1 42 17V20H6V17Z" fill="#ef4444" stroke="#1e40af" stroke-width="2.6"/>
+                  <rect x="14" y="5" width="4.5" height="9" rx="2.2" fill="#fde047" stroke="#1e40af" stroke-width="2"/>
+                  <rect x="29.5" y="5" width="4.5" height="9" rx="2.2" fill="#fde047" stroke="#1e40af" stroke-width="2"/>
+                  <text x="24" y="36" text-anchor="middle" font-family="Fredoka, sans-serif" font-weight="700" font-size="15" fill="#0b2c4d">16</text>
+                </svg>
+              </div>
+              <span class="dato-evento-etiqueta">Fecha</span>
+              <strong class="dato-evento-valor">Sábado 16 de Enero</strong>
+              <span class="dato-evento-extra">2027</span>
+            </div>
+          </div>
+
+          <div class="acciones-evento" data-anim="fade-up" data-delay="120">
+            <a
+              href="https://www.google.com/maps/search/?api=1&query=18.634639,-99.181194"
+              target="_blank"
+              rel="noopener"
+              class="btn-primario"
+            >
+              <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M12 21s7-6.2 7-12a7 7 0 1 0-14 0c0 5.8 7 12 7 12z"></path>
+                <circle cx="12" cy="9" r="2.5"></circle>
+              </svg>
+              <span>Ver mapa</span>
+            </a>
+            <button type="button" id="btn-calendario" class="btn-secundario">
+              <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <rect x="3" y="4" width="18" height="18" rx="3"></rect>
+                <path d="M16 2v4M8 2v4M3 10h18"></path>
+              </svg>
+              <span>Agendar fecha</span>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <div class="aviso-alberca" data-anim="fade-up" data-delay="100">
+        <div class="aviso-alberca-icono" aria-hidden="true">
+          <svg viewBox="0 0 64 64" width="44" height="44" fill="none">
+            <!-- Sol tropical -->
+            <circle cx="48" cy="16" r="8" fill="#fde047" stroke="#d97706" stroke-width="2"/>
+            <!-- Flotador de colores -->
+            <circle cx="28" cy="30" r="15" fill="#fb7185" stroke="#9f1239" stroke-width="2.4"/>
+            <path d="M28 15A15 15 0 0 1 43 30H35A7 7 0 0 0 28 23V15Z" fill="#fde047"/>
+            <path d="M13 30A15 15 0 0 1 28 15V23A7 7 0 0 0 21 30H13Z" fill="#ffffff"/>
+            <path d="M43 30A15 15 0 0 1 28 45V37A7 7 0 0 0 35 30H43Z" fill="#ffffff"/>
+            <circle cx="28" cy="30" r="7" fill="#38bdf8" stroke="#9f1239" stroke-width="2.2"/>
+            <!-- Olas de alberca -->
+            <path d="M6 48C11 44 16 44 21 48C26 52 31 52 36 48C41 44 46 44 51 48C54 50.5 56.5 51 58 50" stroke="#ffffff" stroke-width="3.2" stroke-linecap="round"/>
+            <path d="M10 55C14.5 52 19 52 23.5 55C28 58 32.5 58 37 55C41.5 52 46 52 50.5 55" stroke="#bae6fd" stroke-width="2.8" stroke-linecap="round"/>
+          </svg>
+        </div>
+        <div class="aviso-alberca-contenido">
+          <strong class="aviso-alberca-titulo">¡Aventura en el agua!</strong>
+          <p class="aviso-alberca-texto">
+            Amiguitos, habrá alberca disponible: recuerda traer <strong>traje de baño y toalla</strong>.
+          </p>
+        </div>
+      </div>
+
+      <div class="marco-ilustracion" data-anim="zoom-in" data-delay="120">
+        <div class="escena-evento-wrap">
+          <img
+            src="img/evento-dino-party.webp?v=1"
+            alt="Tomatito con gorro de fiesta celebrando con Chase, Rubble, Marshall, Skye, Rocky y Rex y globos flotando"
+            class="img-evento-party"
+            loading="lazy"
+          />
+          <!-- Si generas un video animado con IA (Veo/Runway/Kling), guárdalo como img/evento-dino-party.mp4 y se reproducirá automáticamente -->
+          <video
+            id="evento-video"
+            class="escena-video"
+            autoplay
+            muted
+            loop
+            playsinline
+            poster="img/evento-dino-party.jpg?v=5"
+          >
+            <source src="img/evento-dino-party.mp4" type="video/mp4" />
+          </video>
+          <canvas id="evento-fx-canvas" class="escena-fx-canvas" aria-hidden="true"></canvas>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECCIÓN FOTO ESPECIAL CON TOMATITO -->
+    <section class="seccion seccion-momentos">
+      <h2 class="titulo-seccion titulo-claro" data-anim="fade-up">¡Aventura Dino!</h2>
+
+      <div class="polaroid-dino" data-anim="polaroid-in" data-delay="140">
+        <div class="polaroid-img-wrap">
+          <img
+            src="img/surem-tomatito-palms.webp?v=1"
+            onerror="this.onerror=null; this.src='img/foto-surem-portada.jpg?v=1';"
+            alt="Surem Quimey en su traje de PAW Patrol Dino junto a Tomatito en la selva"
+            loading="lazy"
+          />
+          <span class="sello-dino">★ 5 AÑOS ★</span>
+        </div>
+        <div class="polaroid-pie">
+          <strong>Surem Quimey · Dino Explorador</strong>
+        </div>
+      </div>
+    </section>
+
+    <!-- MINUTO A MINUTO -->
+    <section class="seccion seccion-cronograma">
+      <h2 class="titulo-seccion" data-anim="fade-up">Minuto a minuto</h2>
+      <p class="sub-crono" data-anim="fade-up" data-delay="50">Así viviremos nuestra gran Dino Aventura</p>
+
+      <div class="cronograma">
+        <div class="linea-central" aria-hidden="true"></div>
+
+        <!-- 12:00 PM · RECEPCIÓN -->
+        <div class="item-crono izq" data-anim="slide-left">
+          <div class="caja-crono crono-azul">
+            <div class="medallon-crono medallon-azul" aria-hidden="true">
+              <svg viewBox="0 0 64 64" width="44" height="44" fill="none">
+                <!-- Escudo Dino Paw -->
+                <path d="M32 6L52 14V31C52 44.5 43.2 53.5 32 58C20.8 53.5 12 44.5 12 31V14L32 6Z" fill="#1d4ed8" stroke="#fde047" stroke-width="3.2" stroke-linejoin="round"/>
+                <path d="M32 11L47 17.2V30.8C47 41.2 40.3 48.4 32 52C23.7 48.4 17 41.2 17 30.8V17.2L32 11Z" fill="#38bdf8" fill-opacity="0.28"/>
+                <!-- Huellita brillante -->
+                <ellipse cx="32" cy="37" rx="8.5" ry="6.8" fill="#fde047"/>
+                <circle cx="22.5" cy="27.5" r="3.6" fill="#fde047"/>
+                <circle cx="28.8" cy="23.2" r="3.8" fill="#fde047"/>
+                <circle cx="35.6" cy="23.2" r="3.8" fill="#fde047"/>
+                <circle cx="41.5" cy="27.5" r="3.6" fill="#fde047"/>
+              </svg>
+            </div>
+            <strong class="crono-titulo">Recepción</strong>
+            <span class="crono-detalle">¡Bienvenidos!</span>
+          </div>
+          <span class="hora-pill">12:00 PM</span>
+        </div>
+
+        <!-- 2:00 PM · COMIDA -->
+        <div class="item-crono der" data-anim="slide-right">
+          <span class="hora-pill">2:00 PM</span>
+          <div class="caja-crono crono-naranja">
+            <div class="medallon-crono medallon-naranja" aria-hidden="true">
+              <svg viewBox="0 0 64 64" width="44" height="44" fill="none">
+                <!-- Vapor calientito arriba del plato -->
+                <path d="M25 15C23.6 12.6 26.4 10.6 25 8.2" stroke="#fef08a" stroke-width="2.4" stroke-linecap="round"/>
+                <path d="M32 14C30.6 11.4 33.4 9.4 32 7" stroke="#ffffff" stroke-width="2.6" stroke-linecap="round"/>
+                <path d="M39 15C37.6 12.6 40.4 10.6 39 8.2" stroke="#fef08a" stroke-width="2.4" stroke-linecap="round"/>
+                <!-- Tenedor a la izquierda -->
+                <path d="M7.5 21V30.5C7.5 33.2 9.1 35 11 35.4V51.5C11 53 12 54 13.2 54C14.4 54 15.4 53 15.4 51.5V35.4C17.3 35 18.8 33.2 18.8 30.5V21" fill="#ffffff" stroke="#7c2d12" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"/>
+                <path d="M11.3 21V29.5M15 21V29.5" stroke="#7c2d12" stroke-width="2" stroke-linecap="round"/>
+                <!-- Cuchillo a la derecha -->
+                <path d="M53.5 20C50.2 20.5 48 24.4 48 30.5V36.2C48 37.5 49 38.4 50.2 38.4H51.2V51.5C51.2 53 52.3 54 53.6 54C55 54 56 53 56 51.5V22.2C56 20.8 54.9 19.8 53.5 20Z" fill="#ffffff" stroke="#7c2d12" stroke-width="2.3" stroke-linejoin="round"/>
+                <!-- Plato central brillante -->
+                <circle cx="33" cy="37" r="13.2" fill="#ffffff" stroke="#7c2d12" stroke-width="2.5"/>
+                <circle cx="33" cy="37" r="8.5" fill="#fef08a" stroke="#f59e0b" stroke-width="1.9"/>
+                <path d="M27.6 32.6C29.4 30.8 32.2 30.2 34.8 30.8" stroke="#ffffff" stroke-width="2" stroke-linecap="round"/>
+              </svg>
+            </div>
+            <strong class="crono-titulo">Comida</strong>
+            <span class="crono-detalle">¡A recargar energía!</span>
+          </div>
+        </div>
+
+        <!-- 4:00 PM · PASTEL -->
+        <div class="item-crono izq" data-anim="slide-left">
+          <div class="caja-crono crono-rosa">
+            <div class="medallon-crono medallon-rosa" aria-hidden="true">
+              <svg viewBox="0 0 64 64" width="44" height="44" fill="none">
+                <!-- Base del plato -->
+                <ellipse cx="32" cy="53" rx="22" ry="4" fill="#fde047" stroke="#9d174d" stroke-width="2"/>
+                <!-- Piso inferior -->
+                <rect x="14" y="34" width="36" height="17" rx="5" fill="#f472b6" stroke="#9d174d" stroke-width="2.4"/>
+                <!-- Glaseado goteando -->
+                <path d="M14 37C14 34.5 16 33 18.5 33H45.5C48 33 50 34.5 50 37V39C48 41.5 45.5 41.5 44 39C42.5 41.5 39.5 41.5 38 39C36.5 41.5 33.5 41.5 32 39C30.5 41.5 27.5 41.5 26 39C24.5 41.5 21.5 41.5 20 39C18.5 41.5 15.5 41.5 14 39V37Z" fill="#fff7ed"/>
+                <!-- Piso superior -->
+                <rect x="20" y="22" width="24" height="12" rx="4" fill="#38bdf8" stroke="#0e3a5c" stroke-width="2.2"/>
+                <!-- Velitas y flamas -->
+                <rect x="24" y="13" width="3.5" height="9" rx="1.5" fill="#fde047"/>
+                <rect x="30.25" y="11" width="3.5" height="11" rx="1.5" fill="#4ade80"/>
+                <rect x="36.5" y="13" width="3.5" height="9" rx="1.5" fill="#fb923c"/>
+                <path d="M25.75 7.5C27.5 9.8 27.5 12 25.75 12.8C24 12 24 9.8 25.75 7.5Z" fill="#f97316"/>
+                <path d="M32 5.5C34 8 34 10.4 32 11.2C30 10.4 30 8 32 5.5Z" fill="#facc15"/>
+                <path d="M38.25 7.5C40 9.8 40 12 38.25 12.8C36.5 12 36.5 9.8 38.25 7.5Z" fill="#f97316"/>
+                <!-- Puntos de colores -->
+                <circle cx="22" cy="45" r="2.2" fill="#fde047"/>
+                <circle cx="32" cy="46" r="2.2" fill="#38bdf8"/>
+                <circle cx="42" cy="45" r="2.2" fill="#4ade80"/>
+              </svg>
+            </div>
+            <strong class="crono-titulo">Pastel</strong>
+            <span class="crono-detalle">¡Las Mañanitas!</span>
+          </div>
+          <span class="hora-pill">4:00 PM</span>
+        </div>
+
+        <!-- 4:30 PM · PIÑATA -->
+        <div class="item-crono der" data-anim="slide-right">
+          <span class="hora-pill">4:30 PM</span>
+          <div class="caja-crono crono-verde">
+            <div class="medallon-crono medallon-verde" aria-hidden="true">
+              <svg viewBox="0 0 64 64" width="44" height="44" fill="none">
+                <!-- Cuerda -->
+                <line x1="32" y1="3" x2="32" y2="11" stroke="#92400e" stroke-width="2.5" stroke-linecap="round"/>
+                <!-- Estrella piñata multicolor -->
+                <polygon points="32,9 38,22 53,23 41.5,33 45,48 32,40 19,48 22.5,33 11,23 26,22" fill="#facc15" stroke="#0e3a5c" stroke-width="2.4" stroke-linejoin="round"/>
+                <circle cx="32" cy="30" r="9.5" fill="#ec4899" stroke="#ffffff" stroke-width="2"/>
+                <circle cx="32" cy="30" r="4.5" fill="#38bdf8"/>
+                <!-- Puntas de colores y listones -->
+                <path d="M19 48L15 58M22 47L21 57" stroke="#ef4444" stroke-width="2.4" stroke-linecap="round"/>
+                <path d="M45 48L49 58M42 47L43 57" stroke="#22c55e" stroke-width="2.4" stroke-linecap="round"/>
+                <path d="M32 40L32 56" stroke="#38bdf8" stroke-width="2.6" stroke-linecap="round"/>
+                <!-- Estrellitas/confeti alrededor -->
+                <circle cx="13" cy="14" r="2.2" fill="#ef4444"/>
+                <circle cx="51" cy="14" r="2.2" fill="#22c55e"/>
+                <circle cx="53" cy="39" r="2" fill="#f97316"/>
+              </svg>
+            </div>
+            <strong class="crono-titulo">Piñata</strong>
+            <span class="crono-detalle">¡Dulces y sorpresas!</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- DIVISOR DE PERSONAJES DINO LINEUP -->
+      <div class="marco-lineup" data-anim="zoom-in" data-delay="80">
+        <img
+          src="img/dino-lineup-volcan.webp?v=4"
+          alt="Equipo completo: Skye, Zuma, Rocky, Rubble, Chase, Marshall, Tomatito y Rex frente al volcán con lava en la Isla Dino"
+          class="img-lineup img-viva"
+          loading="lazy"
+        />
+      </div>
+    </section>
+
+    <!-- CONFIRMAR ASISTENCIA -->
+    <section class="seccion seccion-rsvp">
+      <h2 class="titulo-seccion" data-anim="fade-up">Confirmar Asistencia</h2>
+
+      <div class="tarjeta-rsvp" data-anim="fade-up" data-delay="60">
+        <p class="texto-rsvp">
+          ¡Tu presencia hará este día aún más especial! Confírmanos por WhatsApp
+          para esperarte en la gran Dino Aventura de
+          <strong class="nombre-rsvp">Surem Quimey.</strong>
+        </p>
+
+        <button
+          type="button"
+          id="btn-whatsapp-rsvp"
+          class="btn-confirmar btn-whatsapp"
+          data-anim="fade-up"
+          data-delay="120"
+        >
+          <svg viewBox="0 0 24 24" width="24" height="24" fill="currentColor" aria-hidden="true">
+            <path d="M20.52 3.48A11.86 11.86 0 0 0 12.06 0C5.49 0 .14 5.35.14 11.92c0 2.1.55 4.15 1.6 5.96L0 24l6.3-1.65a11.88 11.88 0 0 0 5.76 1.47h.01c6.57 0 11.92-5.35 11.92-11.92 0-3.18-1.24-6.17-3.47-8.42zM12.07 21.8h-.01a9.87 9.87 0 0 1-5.04-1.38l-.36-.21-3.74.98 1-3.65-.24-.38a9.86 9.86 0 0 1-1.52-5.24c0-5.46 4.44-9.9 9.91-9.9 2.65 0 5.14 1.03 7.01 2.9a9.84 9.84 0 0 1 2.9 7c0 5.46-4.45 9.88-9.91 9.88zm5.43-7.41c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.17-.17.2-.35.22-.65.07-.3-.15-1.26-.46-2.4-1.48-.89-.79-1.49-1.77-1.66-2.07-.17-.3-.02-.46.13-.61.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.08-.15-.67-1.62-.92-2.22-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.79.37-.27.3-1.04 1.02-1.04 2.48 0 1.46 1.07 2.88 1.22 3.08.15.2 2.1 3.2 5.08 4.49.71.31 1.26.49 1.69.63.71.23 1.36.2 1.87.12.57-.08 1.76-.72 2.01-1.41.25-.7.25-1.29.17-1.41-.07-.12-.27-.2-.57-.35z"/>
+          </svg>
+          <span>Confirmar por WhatsApp</span>
+        </button>
+      </div>
+    </section>
+
+    <!-- PIE DE PÁGINA -->
+    <footer class="footer">
+      <p class="frase-paw" data-anim="fade-up">“¡Ningún rescate es demasiado grande, ningún cachorro es demasiado pequeño!”</p>
+      <p class="footer-creditos" data-anim="fade-up" data-delay="60">Cumpleaños #5 · Surem Quimey · 16 de Enero 2027</p>
+    </footer>
+
+  </div>
+
+  <!-- MODAL RÁPIDO DE CONFIRMACIÓN POR WHATSAPP -->
+  <div id="modal-rsvp" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="modal-rsvp-titulo" hidden>
+    <div class="modal-card">
+      <button type="button" id="btn-cerrar-modal" class="modal-cerrar" aria-label="Cerrar">✕</button>
+
+      <div class="modal-header">
+        <h3 id="modal-rsvp-titulo" class="modal-titulo">Confirmar Asistencia</h3>
+      </div>
+
+      <form id="form-modal-rsvp" class="modal-form">
+        <div class="campo-modal">
+          <label for="rsvp-nombre">Nombre *</label>
+          <input
+            type="text"
+            id="rsvp-nombre"
+            name="nombre"
+            placeholder="Escribe tu nombre"
+            required
+            autocomplete="name"
+          />
+        </div>
+
+        <div class="grid-asistentes">
+          <div class="contador-grupo">
+            <span class="contador-etiqueta">Adultos</span>
+            <div class="stepper">
+              <button type="button" class="btn-step" data-target="adultos" data-delta="-1" aria-label="Menos adultos">−</button>
+              <input type="number" id="rsvp-adultos" name="adultos" value="1" min="0" max="20" inputmode="numeric" />
+              <button type="button" class="btn-step" data-target="adultos" data-delta="1" aria-label="Más adultos">+</button>
+            </div>
+          </div>
+
+          <div class="contador-grupo">
+            <span class="contador-etiqueta">Niños</span>
+            <div class="stepper">
+              <button type="button" class="btn-step" data-target="ninos" data-delta="-1" aria-label="Menos niños">−</button>
+              <input type="number" id="rsvp-ninos" name="ninos" value="1" min="0" max="20" inputmode="numeric" />
+              <button type="button" class="btn-step" data-target="ninos" data-delta="1" aria-label="Más niños">+</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="resumen-total" id="rsvp-total-box">
+          <span>Total:</span>
+          <strong id="rsvp-total">2 personas</strong>
+        </div>
+        <p id="rsvp-error" class="modal-error" hidden>Indica al menos 1 asistente para confirmar.</p>
+
+        <button type="submit" class="btn-confirmar btn-enviar-wa">
+          <svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor" aria-hidden="true">
+            <path d="M20.52 3.48A11.86 11.86 0 0 0 12.06 0C5.49 0 .14 5.35.14 11.92c0 2.1.55 4.15 1.6 5.96L0 24l6.3-1.65a11.88 11.88 0 0 0 5.76 1.47h.01c6.57 0 11.92-5.35 11.92-11.92 0-3.18-1.24-6.17-3.47-8.42zM12.07 21.8h-.01a9.87 9.87 0 0 1-5.04-1.38l-.36-.21-3.74.98 1-3.65-.24-.38a9.86 9.86 0 0 1-1.52-5.24c0-5.46 4.44-9.9 9.91-9.9 2.65 0 5.14 1.03 7.01 2.9a9.84 9.84 0 0 1 2.9 7c0 5.46-4.45 9.88-9.91 9.88zm5.43-7.41c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.17-.17.2-.35.22-.65.07-.3-.15-1.26-.46-2.4-1.48-.89-.79-1.49-1.77-1.66-2.07-.17-.3-.02-.46.13-.61.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.08-.15-.67-1.62-.92-2.22-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.79.37-.27.3-1.04 1.02-1.04 2.48 0 1.46 1.07 2.88 1.22 3.08.15.2 2.1 3.2 5.08 4.49.71.31 1.26.49 1.69.63.71.23 1.36.2 1.87.12.57-.08 1.76-.72 2.01-1.41.25-.7.25-1.29.17-1.41-.07-.12-.27-.2-.57-.35z"/>
+          </svg>
+          <span>Enviar por WhatsApp</span>
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <!-- AUDIO DE FONDO: coro principal (Bottle Up - PAW Patrol Dino Película) -->
+  <audio id="musica-fondo" autoplay loop preload="auto">
+    <source src="audio/cancion-dino.mp3?v=5" type="audio/mpeg" />
+    <source src="audio/cancion-dino.m4a" type="audio/mp4" />
+  </audio>
+
+  <!-- CAPA DE CONFETI AL CONFIRMAR -->
+  <canvas id="confetti-canvas" aria-hidden="true"></canvas>
+
+  <script src="script.js"></script>
+</body>
+</html>
